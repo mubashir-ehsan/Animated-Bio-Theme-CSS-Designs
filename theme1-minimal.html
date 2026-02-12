@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist Link in Bio</title>
+    <link rel="stylesheet" href="theme1-minimal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <div class="profile-image">
+                <img src="https://placehold.co/120x120/4a6cf7/white?text=Profile" alt="Profile Image">
+            </div>
+            <h1 class="name">Alex Morgan</h1>
+            <p class="title">Digital Creator & Designer</p>
+            <p class="bio">Creating beautiful digital experiences that connect and inspire. Let's build something amazing together.</p>
+        </div>
+
+        <!-- Links Section -->
+        <div class="links-section">
+            <!-- Primary Button with Loading Animation -->
+            <button class="btn btn-primary" id="primaryBtn">
+                <span class="btn-text">Get In Touch</span>
+                <span class="btn-loader">
+                    <span class="loader-dot"></span>
+                    <span class="loader-dot"></span>
+                    <span class="loader-dot"></span>
+                </span>
+            </button>
+
+            <!-- Social Links -->
+            <div class="social-links">
+                <a href="#" class="social-btn">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="#" class="social-btn">
+                    <i class="fab fa-linkedin-in"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="#" class="social-btn">
+                    <i class="fab fa-twitter"></i>
+                    <span>Twitter</span>
+                </a>
+                <a href="#" class="social-btn">
+                    <i class="fab fa-youtube"></i>
+                    <span>YouTube</span>
+                </a>
+            </div>
+
+            <!-- Secondary Actions -->
+            <div class="actions-section">
+                <button class="btn btn-secondary">
+                    <i class="fas fa-download"></i>
+                    <span>Download Resume</span>
+                </button>
+                <button class="btn btn-outline">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Schedule Call</span>
+                </button>
+            </div>
+
+            <!-- Contact Prompt -->
+            <div class="contact-prompt">
+                <p>Have a project in mind?</p>
+                <button class="btn btn-ghost">
+                    <i class="fas fa-envelope"></i>
+                    <span>Send Message</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Made with ❤️ using Shmo Card</p>
+        </div>
+    </div>
+
+    <script>
+        // Simple loading animation for primary button
+        document.getElementById('primaryBtn').addEventListener('click', function() {
+            const btn = this;
+            const text = btn.querySelector('.btn-text');
+            const loader = btn.querySelector('.btn-loader');
+            
+            // Show loader
+            text.style.opacity = '0';
+            loader.style.opacity = '1';
+            
+            // Simulate async action
+            setTimeout(() => {
+                text.style.opacity = '1';
+                loader.style.opacity = '0';
+                // Trigger success animation
+                btn.classList.add('btn-success');
+                setTimeout(() => {
+                    btn.classList.remove('btn-success');
+                }, 1500);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

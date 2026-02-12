@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classy Elegant Link in Bio</title>
+    <link rel="stylesheet" href="theme3-classy.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <div class="profile-image">
+                <div class="image-frame">
+                    <img src="https://placehold.co/120x120/8b5cf6/ffffff?text=ELEGANT" alt="Profile Image">
+                </div>
+                <div class="elegant-overlay"></div>
+            </div>
+            <h1 class="name">Victoria Sterling</h1>
+            <p class="title">Luxury Brand Consultant</p>
+            <p class="bio">Crafting refined digital experiences for discerning brands. Where elegance meets innovation.</p>
+        </div>
+
+        <!-- Links Section -->
+        <div class="links-section">
+            <!-- Primary Button with Sophisticated Animation -->
+            <button class="btn btn-primary" id="primaryBtn">
+                <span class="btn-text">Schedule Consultation</span>
+                <span class="btn-loader">
+                    <span class="elegant-bar"></span>
+                    <span class="elegant-bar"></span>
+                    <span class="elegant-bar"></span>
+                </span>
+                <div class="btn-underline"></div>
+            </button>
+
+            <!-- Social Links -->
+            <div class="social-links">
+                <a href="#" class="social-btn">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                    <div class="underline"></div>
+                </a>
+                <a href="#" class="social-btn">
+                    <i class="fab fa-linkedin-in"></i>
+                    <span>LinkedIn</span>
+                    <div class="underline"></div>
+                </a>
+                <a href="#" class="social-btn">
+                    <i class="fab fa-pinterest"></i>
+                    <span>Pinterest</span>
+                    <div class="underline"></div>
+                </a>
+                <a href="#" class="social-btn">
+                    <i class="fab fa-behance"></i>
+                    <span>Behance</span>
+                    <div class="underline"></div>
+                </a>
+            </div>
+
+            <!-- Secondary Actions -->
+            <div class="actions-section">
+                <button class="btn btn-secondary">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>View Portfolio</span>
+                    <div class="btn-underline"></div>
+                </button>
+                <button class="btn btn-outline">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Book Discovery Call</span>
+                    <div class="btn-underline"></div>
+                </button>
+            </div>
+
+            <!-- Contact Prompt -->
+            <div class="contact-prompt">
+                <div class="decoration">
+                    <div class="line"></div>
+                    <div class="diamond"></div>
+                    <div class="line"></div>
+                </div>
+                <p>Ready to elevate your brand presence?</p>
+                <button class="btn btn-ghost">
+                    <i class="fas fa-envelope"></i>
+                    <span>Begin Conversation</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-line"></div>
+            <p>Curated with distinction</p>
+        </div>
+    </div>
+
+    <script>
+        // Elegant loading animation
+        document.getElementById('primaryBtn').addEventListener('click', function() {
+            const btn = this;
+            const text = btn.querySelector('.btn-text');
+            const loader = btn.querySelector('.btn-loader');
+            
+            // Add sophisticated effect
+            btn.classList.add('btn-refined');
+            
+            // Show loader
+            text.style.opacity = '0';
+            loader.style.opacity = '1';
+            
+            // Simulate async action
+            setTimeout(() => {
+                text.style.opacity = '1';
+                loader.style.opacity = '0';
+                btn.classList.remove('btn-refined');
+                // Trigger success animation
+                btn.classList.add('btn-success');
+                setTimeout(() => {
+                    btn.classList.remove('btn-success');
+                }, 2000);
+            }, 2200);
+        });
+    </script>
+</body>
+</html>

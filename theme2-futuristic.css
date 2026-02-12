@@ -1,0 +1,590 @@
+/* Theme 2: Futuristic Cyber */
+/* Neon aesthetics with glowing effects and cyberpunk elements */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #0a0a1a;
+    color: #00f3ff;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Cyber Grid Background */
+.cyber-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: -1;
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(30px, 30px); }
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    background: rgba(10, 10, 26, 0.8);
+    border-radius: 20px;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    box-shadow: 
+        0 0 30px rgba(0, 243, 255, 0.2),
+        inset 0 0 20px rgba(0, 243, 255, 0.05);
+    overflow: hidden;
+    padding: 30px 25px;
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00f3ff, #ff00c8, #00f3ff, transparent);
+    animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Profile Section */
+.profile-section {
+    text-align: center;
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    border: 3px solid #00f3ff;
+    box-shadow: 
+        0 0 20px rgba(0, 243, 255, 0.5),
+        inset 0 0 20px rgba(0, 243, 255, 0.1);
+    position: relative;
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(0, 243, 255, 0.5), inset 0 0 20px rgba(0, 243, 255, 0.1); }
+    50% { box-shadow: 0 0 30px rgba(0, 243, 255, 0.8), inset 0 0 30px rgba(0, 243, 255, 0.2); }
+}
+
+.glow-ring {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    border-top-color: #00f3ff;
+    border-right-color: #ff00c8;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    100% { transform: rotate(360deg); }
+}
+
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #00f3ff, transparent);
+    animation: scanDown 2s linear infinite;
+}
+
+@keyframes scanDown {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.name {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #00f3ff;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.7);
+    letter-spacing: 1px;
+}
+
+.blink {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.title {
+    font-size: 16px;
+    color: #ff00c8;
+    margin-bottom: 15px;
+    font-weight: 500;
+    text-shadow: 0 0 8px rgba(255, 0, 200, 0.5);
+}
+
+.bio {
+    font-size: 15px;
+    color: #a0a0d0;
+    line-height: 1.5;
+    font-family: 'Courier New', monospace;
+}
+
+/* Buttons Base Styles */
+.btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 15px;
+    overflow: hidden;
+    gap: 10px;
+    letter-spacing: 1px;
+}
+
+.btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 243, 255, 0.5);
+}
+
+/* Primary Button - Holographic Effect */
+.btn-primary {
+    background: linear-gradient(135deg, #00f3ff 0%, #008cff 50%, #ff00c8 100%);
+    color: #000;
+    border: 1px solid #00f3ff;
+    box-shadow: 
+        0 0 20px rgba(0, 243, 255, 0.5),
+        inset 0 0 10px rgba(0, 243, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 0 30px rgba(0, 243, 255, 0.8),
+        inset 0 0 15px rgba(0, 243, 255, 0.3);
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.btn-primary:hover .btn-glow {
+    opacity: 1;
+}
+
+/* Hologram Loading Animation */
+.btn-loader {
+    position: absolute;
+    display: flex;
+    gap: 3px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.hologram-bar {
+    width: 4px;
+    height: 20px;
+    background: linear-gradient(to bottom, #00f3ff, #ff00c8);
+    border-radius: 2px;
+    animation: hologramPulse 1.2s ease-in-out infinite;
+}
+
+.hologram-bar:nth-child(1) { animation-delay: 0s; }
+.hologram-bar:nth-child(2) { animation-delay: 0.2s; }
+.hologram-bar:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes hologramPulse {
+    0%, 100% { transform: scaleY(0.3); opacity: 0.5; }
+    50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Button Activation Effect */
+.btn-activating {
+    animation: cyberGlitch 0.5s ease;
+}
+
+@keyframes cyberGlitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(2px, -2px); }
+    60% { transform: translate(-2px, -2px); }
+    80% { transform: translate(2px, 2px); }
+    100% { transform: translate(0); }
+}
+
+/* Success Animation */
+.btn-success::after {
+    content: '[SUCCESS]';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #00ff00;
+    font-size: 16px;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+    animation: textPop 0.6s ease forwards;
+}
+
+@keyframes textPop {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    70% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background: linear-gradient(135deg, #6600ff 0%, #cc00ff 100%);
+    color: white;
+    border: 1px solid #6600ff;
+    box-shadow: 0 0 15px rgba(102, 0, 255, 0.4);
+    position: relative;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(102, 0, 255, 0.6);
+}
+
+.btn-edge-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 12px;
+    box-shadow: 
+        inset 0 0 10px rgba(102, 0, 255, 0.3),
+        0 0 15px rgba(102, 0, 255, 0.4);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.btn-secondary:hover .btn-edge-glow {
+    opacity: 1;
+}
+
+/* Outline Button */
+.btn-outline {
+    background: transparent;
+    color: #00f3ff;
+    border: 2px solid #00f3ff;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+}
+
+.btn-outline:hover {
+    background: rgba(0, 243, 255, 0.1);
+    color: #00f3ff;
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+}
+
+/* Ghost Button */
+.btn-ghost {
+    background: transparent;
+    color: #a0a0d0;
+    border: 1px dashed #404080;
+}
+
+.btn-ghost:hover {
+    background: rgba(0, 243, 255, 0.05);
+    color: #00f3ff;
+    border-style: solid;
+    transform: translateY(-1px);
+}
+
+/* Social Links with Neon Effects */
+.social-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.social-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background: rgba(20, 20, 40, 0.7);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    border-radius: 10px;
+    color: #a0a0d0;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    border-color: #00f3ff;
+    color: #00f3ff;
+    box-shadow: 0 5px 20px rgba(0, 243, 255, 0.3);
+}
+
+.social-btn i {
+    font-size: 18px;
+}
+
+.neon-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.social-btn:hover .neon-glow {
+    opacity: 1;
+}
+
+/* Social-specific colors */
+.social-instagram:hover {
+    border-color: #e1306c;
+    color: #e1306c;
+    box-shadow: 0 5px 20px rgba(225, 48, 108, 0.4);
+}
+
+.social-instagram:hover .neon-glow {
+    box-shadow: 0 0 15px rgba(225, 48, 108, 0.6);
+}
+
+.social-linkedin:hover {
+    border-color: #0077b5;
+    color: #0077b5;
+    box-shadow: 0 5px 20px rgba(0, 119, 181, 0.4);
+}
+
+.social-linkedin:hover .neon-glow {
+    box-shadow: 0 0 15px rgba(0, 119, 181, 0.6);
+}
+
+.social-twitter:hover {
+    border-color: #1da1f2;
+    color: #1da1f2;
+    box-shadow: 0 5px 20px rgba(29, 161, 242, 0.4);
+}
+
+.social-twitter:hover .neon-glow {
+    box-shadow: 0 0 15px rgba(29, 161, 242, 0.6);
+}
+
+.social-youtube:hover {
+    border-color: #ff0000;
+    color: #ff0000;
+    box-shadow: 0 5px 20px rgba(255, 0, 0, 0.4);
+}
+
+.social-youtube:hover .neon-glow {
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+}
+
+/* Actions Section */
+.actions-section {
+    margin: 25px 0;
+}
+
+.actions-section .btn {
+    margin-bottom: 12px;
+}
+
+.actions-section .btn:last-child {
+    margin-bottom: 0;
+}
+
+/* Contact Prompt - Terminal Style */
+.contact-prompt {
+    margin: 30px 0 20px;
+    background: rgba(0, 10, 20, 0.7);
+    border-radius: 12px;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    overflow: hidden;
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    background: rgba(0, 20, 40, 0.8);
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 6px;
+    margin-right: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+
+.terminal-title {
+    color: #00f3ff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.terminal-content {
+    padding: 20px;
+}
+
+.terminal-content p {
+    margin-bottom: 15px;
+    color: #a0a0d0;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 243, 255, 0.2);
+    color: #a0a0d0;
+    font-size: 13px;
+    font-family: 'Courier New', monospace;
+}
+
+.status-online {
+    color: #00ff00;
+    text-shadow: 0 0 8px rgba(0, 255, 0, 0.7);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    
+    .container {
+        padding: 25px 20px;
+    }
+    
+    .name {
+        font-size: 24px;
+    }
+    
+    .btn {
+        padding: 14px 18px;
+        font-size: 14px;
+    }
+    
+    .social-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Touch-friendly adjustments */
+@media (hover: none) and (pointer: coarse) {
+    .btn:hover {
+        transform: none;
+    }
+    
+    .social-btn:hover {
+        transform: none;
+    }
+    
+    .btn:active {
+        transform: scale(0.98);
+    }
+    
+    .social-btn:active {
+        transform: scale(0.98);
+    }
+}

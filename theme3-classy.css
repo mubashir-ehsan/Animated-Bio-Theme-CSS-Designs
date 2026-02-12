@@ -1,0 +1,505 @@
+/* Theme 3: Classy Elegant */
+/* Sophisticated typography and refined transitions with luxury aesthetics */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #f8f4f0 0%, #f0e6e1 100%);
+    color: #333;
+    line-height: 1.7;
+    min-height: 100vh;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    border-radius: 28px;
+    box-shadow: 
+        0 15px 50px rgba(0, 0, 0, 0.08),
+        0 5px 20px rgba(139, 92, 246, 0.05);
+    overflow: hidden;
+    padding: 40px 30px;
+    position: relative;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #8b5cf6, #c084fc, #8b5cf6);
+}
+
+/* Profile Section */
+.profile-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.profile-image {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 25px;
+    position: relative;
+}
+
+.image-frame {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid white;
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.12),
+        0 0 0 1px rgba(139, 92, 246, 0.1);
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.profile-image:hover .image-frame {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 
+        0 12px 35px rgba(0, 0, 0, 0.15),
+        0 0 0 2px rgba(139, 92, 246, 0.2);
+}
+
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.elegant-overlay {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.profile-image:hover .elegant-overlay {
+    opacity: 1;
+    animation: pulseBorder 2s ease infinite;
+}
+
+@keyframes pulseBorder {
+    0%, 100% { 
+        transform: scale(1);
+        opacity: 0.2;
+    }
+    50% { 
+        transform: scale(1.1);
+        opacity: 0.4;
+    }
+}
+
+.name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #2d2d2d;
+    letter-spacing: -0.5px;
+}
+
+.title {
+    font-size: 17px;
+    color: #8b5cf6;
+    margin-bottom: 18px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.bio {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+/* Buttons Base Styles */
+.btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 18px 22px;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    margin-bottom: 18px;
+    overflow: hidden;
+    gap: 12px;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+/* Primary Button - Luxury Gold */
+.btn-primary {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    color: white;
+    box-shadow: 
+        0 6px 20px rgba(139, 92, 246, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 
+        0 12px 30px rgba(139, 92, 246, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-primary:active {
+    transform: translateY(-2px) scale(1.01);
+}
+
+.btn-underline {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #8b5cf6, #c084fc);
+    transition: all 0.4s ease;
+    transform: translateX(-50%);
+}
+
+.btn:hover .btn-underline {
+    width: 80%;
+}
+
+/* Elegant Loading Animation */
+.btn-loader {
+    position: absolute;
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.elegant-bar {
+    width: 3px;
+    height: 24px;
+    background: linear-gradient(to bottom, #ffffff, rgba(255, 255, 255, 0.7));
+    border-radius: 2px;
+    animation: elegantPulse 1.5s ease-in-out infinite;
+}
+
+.elegant-bar:nth-child(1) { animation-delay: 0s; }
+.elegant-bar:nth-child(2) { animation-delay: 0.2s; }
+.elegant-bar:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes elegantPulse {
+    0%, 100% { transform: scaleY(0.4); opacity: 0.6; }
+    50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Refined Button Effect */
+.btn-refined {
+    animation: refinedShake 0.6s ease;
+}
+
+@keyframes refinedShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}
+
+/* Success Animation */
+.btn-success::after {
+    content: '✓ Confirmed';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    animation: elegantPop 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes elegantPop {
+    0% { 
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+    70% { 
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 1;
+    }
+    100% { 
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: white;
+    box-shadow: 0 6px 20px rgba(30, 41, 59, 0.3);
+    position: relative;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(30, 41, 59, 0.4);
+}
+
+/* Outline Button */
+.btn-outline {
+    background: transparent;
+    color: #8b5cf6;
+    border: 2px solid #8b5cf6;
+    box-shadow: 0 2px 10px rgba(139, 92, 246, 0.1);
+}
+
+.btn-outline:hover {
+    background: rgba(139, 92, 246, 0.05);
+    color: #7c3aed;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.2);
+    border-color: #7c3aed;
+}
+
+/* Ghost Button */
+.btn-ghost {
+    background: transparent;
+    color: #666;
+    border: 1px solid #e2e8f0;
+}
+
+.btn-ghost:hover {
+    background: #f8fafc;
+    color: #444;
+    border-color: #cbd5e1;
+    transform: translateY(-2px);
+}
+
+/* Social Links */
+.social-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.social-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    color: #4a5568;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    gap: 10px;
+    overflow: hidden;
+}
+
+.social-btn:hover {
+    transform: translateY(-4px);
+    background: white;
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    color: #2d3748;
+}
+
+.social-btn i {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.social-btn:hover i {
+    transform: scale(1.1);
+}
+
+.underline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #8b5cf6, #c084fc);
+    transition: width 0.4s ease;
+}
+
+.social-btn:hover .underline {
+    width: 100%;
+}
+
+/* Actions Section */
+.actions-section {
+    margin: 30px 0;
+}
+
+.actions-section .btn {
+    margin-bottom: 15px;
+}
+
+.actions-section .btn:last-child {
+    margin-bottom: 0;
+}
+
+/* Contact Prompt */
+.contact-prompt {
+    text-align: center;
+    margin: 35px 0 25px;
+    padding: 25px;
+    background: #f8f4f0;
+    border-radius: 20px;
+    position: relative;
+}
+
+.decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.line {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, #d4d4d8, transparent);
+}
+
+.diamond {
+    width: 8px;
+    height: 8px;
+    background: #8b5cf6;
+    transform: rotate(45deg);
+    margin: 0 15px;
+    box-shadow: 0 2px 6px rgba(139, 92, 246, 0.3);
+}
+
+.contact-prompt p {
+    margin-bottom: 20px;
+    color: #4a5568;
+    font-weight: 500;
+    font-size: 17px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 25px;
+    position: relative;
+}
+
+.footer-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, #8b5cf6, #c084fc);
+    margin: 0 auto 15px;
+    border-radius: 1px;
+}
+
+.footer p {
+    color: #a0aec0;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    body {
+        padding: 20px;
+    }
+    
+    .container {
+        padding: 35px 25px;
+    }
+    
+    .name {
+        font-size: 28px;
+    }
+    
+    .btn {
+        padding: 16px 20px;
+        font-size: 15px;
+    }
+    
+    .social-links {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .contact-prompt {
+        padding: 20px;
+    }
+}
+
+/* Touch-friendly adjustments */
+@media (hover: none) and (pointer: coarse) {
+    .btn:hover {
+        transform: none;
+    }
+    
+    .social-btn:hover {
+        transform: none;
+    }
+    
+    .btn:active {
+        transform: scale(0.98);
+    }
+    
+    .social-btn:active {
+        transform: scale(0.98);
+    }
+    
+    .profile-image:hover .image-frame {
+        transform: none;
+    }
+}
